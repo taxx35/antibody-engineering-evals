@@ -8,7 +8,7 @@ The official Makowski et al. (2022) source workbook links antigen and two nonspe
 
 ![Evidence reconciliation](figures/aggregate/makowski_decision_yield.png)
 
-The exercise assesses what the measured evidence supports; it does not predict new proteins. The screening criteria are stipulated, the SMP measurements lack replicate SD, and passing the screen does not establish a clinical lead. The paper separately followed up EM1 and EM2 in concentration-dependent binding and other assays, demonstrating why the scope of each decision matters. See [the evaluation](evals/makowski_evidence/README.md) and [task](evals/makowski_evidence/TASK.md).
+The exercise assesses what the measured evidence supports. The screening criteria are stipulated, the SMP measurements lack replicate SD, and passing the screen does not establish a clinical lead. The paper separately followed up EM1 and EM2 in concentration-dependent binding and other assays, demonstrating why the scope of each decision matters. See [the evaluation](evals/makowski_evidence/README.md) and [task](evals/makowski_evidence/TASK.md).
 
 ## 2. Tite-Seq: adjudicating an answer key
 
@@ -46,6 +46,6 @@ See [REPRODUCTION.md](REPRODUCTION.md) for validation details and limitations.
 
 Run full reproduction in a separate local checkout. It generates detailed outputs that are not included in this repository because of data-use restrictions.
 
-## Attribution and licence
+## License
 
-The analyses and code were developed with AI assistance; all experimental measurements come from the cited studies. Original code is licensed under [MIT](LICENSE). External materials remain subject to the terms in [DATA_LICENSES.md](DATA_LICENSES.md).
+All experimental measurements come from the cited studies. Original code is licensed under [MIT](LICENSE). External materials remain subject to the terms in [DATA_LICENSES.md](DATA_LICENSES.md).
