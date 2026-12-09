@@ -1,0 +1,158 @@
+{
+ "1FLR": {
+  "chains": {
+   "H": 216,
+   "L": 219
+  },
+  "hetero_groups": {
+   "FLU": 25,
+   "HOH": 290
+  },
+  "altloc_atom_lines": 70,
+  "remark_350": [
+   "BIOMOLECULE: 1",
+   "AUTHOR DETERMINED BIOLOGICAL UNIT: DIMERIC",
+   "SOFTWARE DETERMINED QUATERNARY STRUCTURE: DIMERIC",
+   "APPLY THE FOLLOWING TO CHAINS: L, H"
+  ],
+  "remark_465_missing_heavy_chain_residues": 3,
+  "windows": {
+   "H1": {
+    "unique": true,
+    "first": "28",
+    "last": "37",
+    "contiguous_numbering": true,
+    "insertion_codes": [],
+    "min_occupancy": 1.0
+   },
+   "H3": {
+    "unique": true,
+    "first": "100",
+    "last": "109",
+    "contiguous_numbering": true,
+    "insertion_codes": [],
+    "min_occupancy": 1.0
+   }
+  },
+  "sasa_validation": {
+   "n_atoms": 3350,
+   "atoms_unmatched": 0,
+   "atom_corr_own300_vs_bp960": 0.9993862384873906,
+   "residue_corr": 0.9996491975685409,
+   "residue_max_abs_diff_A2": 4.157389986213772,
+   "residue_median_abs_diff_A2": 0.5385663701975467,
+   "total_sasa_own300": 19614.988907575473,
+   "total_sasa_bp960": 19589.66849807361,
+   "own_100_vs_960_total": 1.0016487068271869,
+   "bp_100_vs_960_total": 0.9984370778739187,
+   "buried_class_agreement_rsa_lt_0.2": 0.9954022988505747,
+   "ligand_burial_residue_corr": 0.9996551908958692,
+   "ligand_burial_max_abs_diff_A2": 1.3128192100576044,
+   "ligand_burial_residues_gt_5A2_own_vs_bp": [
+    13,
+    13,
+    13
+   ],
+   "met_residues": [
+    {
+     "chain": "H",
+     "seq": 34,
+     "ic": "",
+     "res": "MET",
+     "own": 0.0,
+     "bp": 0.126,
+     "rsa_own": 0.0,
+     "rsa_bp": 0.001
+    },
+    {
+     "chain": "H",
+     "seq": 105,
+     "ic": "",
+     "res": "MET",
+     "own": 12.343,
+     "bp": 13.458,
+     "rsa_own": 0.055,
+     "rsa_bp": 0.06
+    }
+   ]
+  }
+ },
+ "4FAB": {
+  "chains": {
+   "H": 216,
+   "L": 219
+  },
+  "hetero_groups": {
+   "FLU": 25,
+   "MPD": 8
+  },
+  "altloc_atom_lines": 0,
+  "remark_350": [
+   "BIOMOLECULE: 1",
+   "AUTHOR DETERMINED BIOLOGICAL UNIT: DIMERIC",
+   "SOFTWARE DETERMINED QUATERNARY STRUCTURE: DIMERIC",
+   "APPLY THE FOLLOWING TO CHAINS: L, H"
+  ],
+  "remark_465_missing_heavy_chain_residues": 0,
+  "windows": {
+   "H1": {
+    "unique": true,
+    "first": "28",
+    "last": "37",
+    "contiguous_numbering": true,
+    "insertion_codes": [],
+    "min_occupancy": 1.0
+   },
+   "H3": {
+    "unique": true,
+    "first": "100",
+    "last": "109",
+    "contiguous_numbering": true,
+    "insertion_codes": [],
+    "min_occupancy": 1.0
+   }
+  },
+  "sasa_validation": {
+   "n_atoms": 3362,
+   "atoms_unmatched": 0,
+   "atom_corr_own300_vs_bp960": 0.9993438665242245,
+   "residue_corr": 0.9996780950143185,
+   "residue_max_abs_diff_A2": 5.2724166171964555,
+   "residue_median_abs_diff_A2": 0.5520956389602389,
+   "total_sasa_own300": 19889.74847091129,
+   "total_sasa_bp960": 19912.243753739334,
+   "own_100_vs_960_total": 0.9947578409671529,
+   "bp_100_vs_960_total": 1.0028725425384701,
+   "buried_class_agreement_rsa_lt_0.2": 0.9954022988505747,
+   "ligand_burial_residue_corr": 0.9997518299672474,
+   "ligand_burial_max_abs_diff_A2": 1.6642985017461314,
+   "ligand_burial_residues_gt_5A2_own_vs_bp": [
+    11,
+    11,
+    11
+   ],
+   "met_residues": [
+    {
+     "chain": "H",
+     "seq": 34,
+     "ic": "",
+     "res": "MET",
+     "own": 0.0,
+     "bp": 0.0,
+     "rsa_own": 0.0,
+     "rsa_bp": 0.0
+    },
+    {
+     "chain": "H",
+     "seq": 105,
+     "ic": "",
+     "res": "MET",
+     "own": 29.557,
+     "bp": 30.514,
+     "rsa_own": 0.132,
+     "rsa_bp": 0.136
+    }
+   ]
+  }
+ }
+}

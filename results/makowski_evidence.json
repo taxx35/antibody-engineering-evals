@@ -1,0 +1,59 @@
+{
+  "workbook_sha256": "f82c52fcf7a24b2a620018a78f15806b3be487486654be9b12346164aa9f4b05",
+  "source_rows": [
+    4000,
+    126,
+    96
+  ],
+  "n_non_WT": 95,
+  "n_shared_display_igg_excluding_WT": 15,
+  "paired_display_igg": {
+    "ANT Binding": {
+      "rho": 0.6046521302937043,
+      "n": 15,
+      "opposite_sides_WT": 11
+    },
+    "OVA Binding": {
+      "rho": -0.274689801137376,
+      "n": 15,
+      "opposite_sides_WT": 0
+    }
+  },
+  "class_counts": {
+    "fails_screen": 81,
+    "screen_supported": 10,
+    "borderline": 4
+  },
+  "margin_sensitivity": {
+    "0": 13,
+    "1": 10,
+    "2": 9
+  },
+  "two_endpoint_point_n": 26,
+  "three_endpoint_point_n": 13,
+  "base_rate": 0.10526315789473684,
+  "comparator_top_k": {
+    "VH_pI": {
+      "hits": 2,
+      "size": 10,
+      "tied_at_cut": 5
+    },
+    "ANT Binding": {
+      "hits": 0,
+      "size": 10,
+      "tied_at_cut": 5
+    },
+    "OVA Binding": {
+      "hits": 1,
+      "size": 10,
+      "tied_at_cut": 2
+    },
+    "SMP Binding": {
+      "hits": 1,
+      "size": 10,
+      "tied_at_cut": 1
+    }
+  },
+  "two_endpoint_point_supported": 10,
+  "three_endpoint_point_supported": 10
+}

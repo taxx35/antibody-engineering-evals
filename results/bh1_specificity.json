@@ -1,0 +1,214 @@
+{
+  "source_dois": [
+    "10.1126/SCIENCE.1165480"
+  ],
+  "n_vegf": 34,
+  "n_her2": 34,
+  "wt_residue_matches_structure": {
+    "vegf": 34,
+    "her2": 34
+  },
+  "ddg_resolution_note": "values are given to 0.1 kcal/mol with no replicate or error estimate in AB-Bind",
+  "n_mutations": 34,
+  "spearman_ddG_VEGF_vs_HER2": 0.1421440638918753,
+  "class_crosstab_VEGF_rows_HER2_cols": {
+    "ambiguous": {
+      "ambiguous": 2,
+      "loss": 1,
+      "neutral": 0
+    },
+    "loss": {
+      "ambiguous": 2,
+      "loss": 2,
+      "neutral": 6
+    },
+    "neutral": {
+      "ambiguous": 0,
+      "loss": 7,
+      "neutral": 14
+    }
+  },
+  "her2_specific": [
+    "H:R50A",
+    "H:R58A",
+    "H:Y100aA",
+    "H:Y33A",
+    "H:Y56A",
+    "L:T94A"
+  ],
+  "vegf_specific": [
+    "L:G31A",
+    "L:G51A",
+    "L:I27bA",
+    "L:S28A",
+    "L:S30A",
+    "L:Y32A",
+    "L:Y92A"
+  ],
+  "shared": [
+    "H:W95A",
+    "L:W50A"
+  ],
+  "trastuzumab_vs_bH1_HER2_spearman": {
+    "rho": 0.4085258949985056,
+    "n": 18
+  },
+  "abbind_ceiling_ddg_8.0_counts_by_complex": {
+    "1JRH": 1,
+    "1MHP": 24,
+    "1N8Z": 6,
+    "1VFB": 3,
+    "3BN9": 1,
+    "3HFM": 16
+  },
+  "auc_her2_hotspot": {
+    "burial on HER2 (3BE1, own antigen)": {
+      "auc": 0.8625,
+      "lo": 0.7211538461538461,
+      "hi": 0.973581349206349,
+      "n_pos": 10,
+      "n_neg": 24
+    },
+    "burial on VEGF (3BDY, other antigen)": {
+      "auc": 0.6458333333333334,
+      "lo": 0.4308193617976227,
+      "hi": 0.842316468253968,
+      "n_pos": 10,
+      "n_neg": 24
+    },
+    "VEGF ddG (other-antigen measurement)": {
+      "auc": 0.5229166666666667,
+      "lo": 0.30423280423280424,
+      "hi": 0.7378229166666664,
+      "n_pos": 10,
+      "n_neg": 24
+    },
+    "trastuzumab/HER2 ddG (same antigen, other antibody)": {
+      "auc": 0.6688311688311688,
+      "lo": 0.3384415584415585,
+      "hi": 0.9444940476190473,
+      "n_pos": 7,
+      "n_neg": 11
+    },
+    "residue prior Y/W/R/F": {
+      "auc": 0.7958333333333333,
+      "lo": 0.6346153846153846,
+      "hi": 0.932806324110672,
+      "n_pos": 10,
+      "n_neg": 24
+    }
+  },
+  "auc_vegf_hotspot": {
+    "burial on VEGF (3BDY, own antigen)": {
+      "auc": 0.6958333333333333,
+      "lo": 0.4807692307692308,
+      "hi": 0.8814706851119892,
+      "n_pos": 10,
+      "n_neg": 24
+    },
+    "burial on HER2 (3BE1, other antigen)": {
+      "auc": 0.5833333333333334,
+      "lo": 0.3644078525641026,
+      "hi": 0.8,
+      "n_pos": 10,
+      "n_neg": 24
+    },
+    "HER2 ddG (other-antigen measurement)": {
+      "auc": 0.44166666666666665,
+      "lo": 0.24538690476190475,
+      "hi": 0.6508098672161171,
+      "n_pos": 10,
+      "n_neg": 24
+    },
+    "residue prior Y/W/R/F": {
+      "auc": 0.5125,
+      "lo": 0.3300395256916996,
+      "hi": 0.6971874999999996,
+      "n_pos": 10,
+      "n_neg": 24
+    }
+  },
+  "topk": {
+    "top3 | HER2 burial (own antigen)": {
+      "picks": [
+        "L:Y32A",
+        "H:Y56A",
+        "L:Y92A"
+      ],
+      "her2_specific": 1,
+      "vegf_collateral": 2
+    },
+    "top3 | HER2 burial minus VEGF burial": {
+      "picks": [
+        "L:Y32A",
+        "H:Y56A",
+        "H:R58A"
+      ],
+      "her2_specific": 2,
+      "vegf_collateral": 1
+    },
+    "top3 | aromatic/Arg prior, tie-break burial": {
+      "picks": [
+        "L:Y32A",
+        "H:Y56A",
+        "L:Y92A"
+      ],
+      "her2_specific": 1,
+      "vegf_collateral": 2
+    },
+    "top3 | trastuzumab/HER2 ddG (other antibody)": {
+      "picks": [
+        "H:Y100aA",
+        "H:R50A",
+        "H:W95A"
+      ],
+      "her2_specific": 2,
+      "vegf_collateral": 1
+    },
+    "top5 | HER2 burial (own antigen)": {
+      "picks": [
+        "L:Y32A",
+        "H:Y56A",
+        "L:Y92A",
+        "L:W50A",
+        "H:Y100aA"
+      ],
+      "her2_specific": 2,
+      "vegf_collateral": 3
+    },
+    "top5 | HER2 burial minus VEGF burial": {
+      "picks": [
+        "L:Y32A",
+        "H:Y56A",
+        "H:R58A",
+        "H:R50A",
+        "L:Y53A"
+      ],
+      "her2_specific": 3,
+      "vegf_collateral": 1
+    },
+    "top5 | aromatic/Arg prior, tie-break burial": {
+      "picks": [
+        "L:Y32A",
+        "H:Y56A",
+        "L:Y92A",
+        "L:W50A",
+        "H:Y100aA"
+      ],
+      "her2_specific": 2,
+      "vegf_collateral": 3
+    },
+    "top5 | trastuzumab/HER2 ddG (other antibody)": {
+      "picks": [
+        "H:Y100aA",
+        "H:R50A",
+        "H:W95A",
+        "L:H91A",
+        "L:Y92A"
+      ],
+      "her2_specific": 2,
+      "vegf_collateral": 3
+    }
+  },
+  "random_P_at_least_2_of_3_her2_specific": 0.07352941176470588
+}

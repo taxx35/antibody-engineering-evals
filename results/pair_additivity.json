@@ -1,0 +1,150 @@
+{
+  "n_aa_singles": 380,
+  "n_aa_doubles_within_cdr": 2124,
+  "n_doubles_with_both_singles": 2124,
+  "n_both_tolerated": 216,
+  "wt_cap_log10": 3.8691176470589252,
+  "retained_overall": 0.09322033898305085,
+  "retained_given_both_tolerated": 0.6712962962962963,
+  "retained_given_not_both_tolerated": 0.027777777777777776,
+  "auc_fail": {
+    "all_doubles": {
+      "pred_add": 0.9529891332850834,
+      "pred_Kd_add": 0.943600071325928,
+      "pred_max": 0.928628182132855
+    },
+    "both_tolerated": {
+      "pred_add": 0.8477901894123361,
+      "pred_Kd_add": 0.8186498300145701,
+      "pred_max": 0.7833414278776105
+    }
+  },
+  "by_separation": {
+    "adjacent": {
+      "n": 43,
+      "retained": 0.5813953488372093,
+      "auc_add": 0.92
+    },
+    "2-3 apart": {
+      "n": 86,
+      "retained": 0.686046511627907,
+      "auc_add": 0.8066541117388575
+    },
+    "4+ apart": {
+      "n": 87,
+      "retained": 0.7011494252873564,
+      "auc_add": 0.8404791929382094
+    }
+  },
+  "display": {
+    "pearson_meas_vs_additive": 0.595558946210846,
+    "auc_pred_display_deficit": 0.641864983001457,
+    "auc_measured_display_oracle": 0.6772219524040797
+  },
+  "grouped_cv_auc_display": {
+    "binding-additive only": 0.8411850412821757,
+    "display only": 0.6167071393880524,
+    "binding + display": 0.8424477901894123
+  },
+  "label_stability": {
+    "all_doubles": {
+      "0": 1800,
+      "1": 108,
+      "2": 67,
+      "3": 149
+    },
+    "both_tolerated": {
+      "0": 40,
+      "1": 16,
+      "2": 39,
+      "3": 121
+    },
+    "unanimous_fraction_both_tolerated": 0.7453703703703703
+  },
+  "structure_1FLR": {
+    "n": 216,
+    "n_fail": 71,
+    "auc_fail": {
+      "pred_add": 0.8477901894123361,
+      "dlmin": 0.37226809130645944,
+      "dlmax": 0.4384167071393881,
+      "rsa_min": 0.49227780475959204,
+      "rsa_mean": 0.5212724623603691,
+      "dsa_sum": 0.6274405050995628,
+      "pair_d": 0.46872268091306457
+    },
+    "fail_rate_both_within_6A": [
+      0.5714285714285714,
+      14
+    ],
+    "fail_rate_not_both_within_6A": [
+      0.3118811881188119,
+      202
+    ],
+    "fail_rate_sidechain_contact": [
+      0.3582089552238806,
+      67
+    ],
+    "fail_rate_no_contact": [
+      0.31543624161073824,
+      149
+    ],
+    "grouped_cv_auc": {
+      "additive binding": 0.840990772219524,
+      "structure only": 0.4492957746478873,
+      "additive + structure": 0.8232151529868869
+    }
+  },
+  "structure_4FAB": {
+    "n": 216,
+    "n_fail": 71,
+    "auc_fail": {
+      "pred_add": 0.8477901894123361,
+      "dlmin": 0.3619232637202526,
+      "dlmax": 0.43186012627489073,
+      "rsa_min": 0.523895094706168,
+      "rsa_mean": 0.5330257406508013,
+      "dsa_sum": 0.6331714424477902,
+      "pair_d": 0.4679456046624575
+    },
+    "fail_rate_both_within_6A": [
+      0.5714285714285714,
+      14
+    ],
+    "fail_rate_not_both_within_6A": [
+      0.3118811881188119,
+      202
+    ],
+    "fail_rate_sidechain_contact": [
+      0.3375,
+      80
+    ],
+    "fail_rate_no_contact": [
+      0.3235294117647059,
+      136
+    ],
+    "grouped_cv_auc": {
+      "additive binding": 0.840990772219524,
+      "structure only": 0.4643516270033996,
+      "additive + structure": 0.8276833414278776
+    }
+  },
+  "position_tolerance_vs_structure_1FLR": {
+    "d_lig": {
+      "spearman": -0.1975069233267055,
+      "p": 0.40390205457286377
+    },
+    "d_lig_sc": {
+      "spearman": -0.23534349867664903,
+      "p": 0.3178719282910881
+    },
+    "rsa_apo": {
+      "spearman": -0.4630896352216071,
+      "p": 0.0397579998140733
+    },
+    "dSASA_lig": {
+      "spearman": 0.13762925909184834,
+      "p": 0.5628387054433196
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+ "1FLR": {
+  "local_source": "pdb",
+  "n_records_local": 3700,
+  "n_records_rcsb": 3700,
+  "records_identical": true,
+  "sha256_records_local": "7e3730d05b7c0d80814064f2af5ca13af748baabbaf27b17e94f6a81bf65a63c",
+  "sha256_records_rcsb": "7e3730d05b7c0d80814064f2af5ca13af748baabbaf27b17e94f6a81bf65a63c",
+  "n_noncoordinate_lines_local": 438,
+  "n_noncoordinate_lines_rcsb": 438,
+  "noncoordinate_lines_identical": true,
+  "coordinates_used_in_analysis": true
+ },
+ "4FAB": {
+  "local_source": "pdb",
+  "n_records_local": 3395,
+  "n_records_rcsb": 3395,
+  "records_identical": true,
+  "sha256_records_local": "f213dab62b183e5dc76df70583a8c0073b58f0d1e08b26741d0ff802c5dd9183",
+  "sha256_records_rcsb": "f213dab62b183e5dc76df70583a8c0073b58f0d1e08b26741d0ff802c5dd9183",
+  "n_noncoordinate_lines_local": 644,
+  "n_noncoordinate_lines_rcsb": 644,
+  "noncoordinate_lines_identical": true,
+  "coordinates_used_in_analysis": true
+ },
+ "3BDY": {
+  "local_source": "abbind",
+  "n_records_local": 4125,
+  "n_records_rcsb": 4125,
+  "records_identical": true,
+  "sha256_records_local": "52e61343215b912b4dd7f9ff5b5dc81a15e0ee4a26db334f74233873aa9f9577",
+  "sha256_records_rcsb": "52e61343215b912b4dd7f9ff5b5dc81a15e0ee4a26db334f74233873aa9f9577",
+  "n_noncoordinate_lines_local": 659,
+  "n_noncoordinate_lines_rcsb": 668,
+  "noncoordinate_lines_identical": false,
+  "coordinates_used_in_analysis": true
+ },
+ "3BE1": {
+  "local_source": "abbind",
+  "n_records_local": 7810,
+  "n_records_rcsb": 7810,
+  "records_identical": true,
+  "sha256_records_local": "06cc8042b4b2651225b1a7b50991f1a911d64e7f19a95aabd1042caefc64e578",
+  "sha256_records_rcsb": "06cc8042b4b2651225b1a7b50991f1a911d64e7f19a95aabd1042caefc64e578",
+  "n_noncoordinate_lines_local": 963,
+  "n_noncoordinate_lines_rcsb": 965,
+  "noncoordinate_lines_identical": false,
+  "coordinates_used_in_analysis": true
+ },
+ "1N8Z": {
+  "local_source": "abbind",
+  "n_records_local": 7890,
+  "n_records_rcsb": 7890,
+  "records_identical": false,
+  "sha256_records_local": "7c3e422c5eaaef7487b7241cc427a60433420b2327c8c8cec3e2f33d1145f584",
+  "sha256_records_rcsb": "9640be6e2a6076940c258e9bfe77e30771f61fb2be51a3e56342666dda7432bd",
+  "n_noncoordinate_lines_local": 50,
+  "n_noncoordinate_lines_rcsb": 799,
+  "noncoordinate_lines_identical": false,
+  "coordinates_used_in_analysis": false
+ },
+ "verdict": "ATOM/HETATM records of every entry used in the analyses equal the RCSB archive records"
+}

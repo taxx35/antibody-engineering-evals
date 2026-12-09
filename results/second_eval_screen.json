@@ -1,0 +1,81 @@
+{
+ "checksums": {
+  "flab_igg_ant.csv": "f99ab54b4b006f344303aea3aabedfa1cc9cfc00eab95c423ad63ce839504732",
+  "flab_igg_ova.csv": "36c48be872dc43c7fff453674408c0fa4686ab3100d92fb71d5dedef495c0520",
+  "flab_iso_ova.csv": "9a943ca0dbd5b9838d68ddabcd4575f6cc3f284c593cafe05a4ae4b8f67e0691",
+  "tessier_igg_binding.csv": "bf6bffc969eb1c13012640339e50c28c55f30f2c9e2d9d0f4ad8a116b839d5c5",
+  "flab_hutch_kd.csv": "a59ccddfab3bdfd61dc5f7275d5a8c077c2d9e60e1f74c53974d69586145a62e",
+  "flab_hutch_tm1.csv": "74a6293f2be33d51acaaf102dea91b4584e24901cbbde843f1fa9daa450afce5"
+ },
+ "makowski_source_vs_flab": {
+  "ANT_rank_corr": 1.0,
+  "OVA_rank_corr": 1.0,
+  "n": 96
+ },
+ "makowski_spearman": {
+  "ANT": {
+   "ANT": 1.0,
+   "OVA": 0.361,
+   "SMP": 0.319,
+   "pI_seq": 0.116
+  },
+  "OVA": {
+   "ANT": 0.361,
+   "OVA": 1.0,
+   "SMP": 0.872,
+   "pI_seq": 0.653
+  },
+  "SMP": {
+   "ANT": 0.319,
+   "OVA": 0.872,
+   "SMP": 1.0,
+   "pI_seq": 0.574
+  },
+  "pI_seq": {
+   "ANT": 0.116,
+   "OVA": 0.653,
+   "SMP": 0.574,
+   "pI_seq": 1.0
+  }
+ },
+ "makowski_median_replicate_sd_over_sd": {
+  "ANT": 0.099,
+  "OVA": 0.073
+ },
+ "makowski_igg_vs_isolated_format": {
+  "n_shared": 16,
+  "rho_OVA": -0.049
+ },
+ "makowski_tercile_screen": {
+  "n_high_ANT": 33,
+  "n_high_ANT_and_low_OVA_and_low_SMP": 4,
+  "AUC_target_by_negative_pI": 0.916,
+  "AUC_target_by_ANT": 0.787,
+  "AUC_target_by_negative_OVA": 0.781,
+  "AUC_target_by_negative_SMP": 0.83,
+  "AUC_rank_sum_composite_CIRCULAR_ceiling": 0.986
+ },
+ "makowski_verdict": "not adopted: affinity and polyspecificity are weakly coupled (rho ANT~OVA 0.36) but the polyspecificity side is tracked by pI (rho OVA~pI 0.65) and OVA~SMP is 0.87, so one inexpensive descriptor already gives most of the clean/unclean ordering; only 4 of 33 high-binding variants are clean on both readouts; target thresholds would be data-defined; 16 variants shared with the isolated-format table is too few to test format dependence",
+ "hutchinson": {
+  "n_kd": 182,
+  "n_tm1": 192,
+  "n_matched": 181,
+  "n_heavy": 21,
+  "n_light": 45,
+  "rho_pKD_Tm1": 0.374,
+  "p": 2.2254212559415903e-07,
+  "rows_equal_to_most_frequent_heavy_and_light": 0,
+  "nmut_vs_most_frequent_pair_distribution": {
+   "1": 2,
+   "2": 12,
+   "3": 49,
+   "4": 70,
+   "5": 43,
+   "6": 4,
+   "11": 1
+  },
+  "variance_share_pKD_by_light_identity": 0.529,
+  "variance_share_pKD_by_heavy_identity": 0.512,
+  "verdict": "not adopted: one non-therapeutic anti-HEL parent; affinity and Tm1 are positively associated (rho +0.37), so there is no binding-versus-stability trade-off to adjudicate; the parental sequence is not a row of the matched table, so 'improved over parent' cannot be defined from these files; variants are combinations on a few heavy and light backgrounds, which makes the panel a combinatorial-effect prediction problem, the formulation set aside"
+ }
+}

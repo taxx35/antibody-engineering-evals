@@ -1,0 +1,50 @@
+{
+  "pool_size": 2801,
+  "base_rate": 0.07021301915982388,
+  "K": 20,
+  "threshold_dlog10": 0.3,
+  "summary": {
+    "R1 single replicate, tightest fit_KD": {
+      "confirmed": 0.8,
+      "median_heldout_dlog10Kd": -0.327,
+      "frac_at_ceiling_heldout": 0.05
+    },
+    "R2 2-replicate mean, tightest": {
+      "confirmed": 0.95,
+      "median_heldout_dlog10Kd": -0.515,
+      "frac_at_ceiling_heldout": 0.017
+    },
+    "R3 trust reported sigma (z = dL / sigma)": {
+      "confirmed": 0.95,
+      "median_heldout_dlog10Kd": -0.443,
+      "frac_at_ceiling_heldout": 0.0
+    },
+    "R4 consensus + both reps interior + display>=0.8": {
+      "confirmed": 0.9,
+      "median_heldout_dlog10Kd": -0.177,
+      "frac_at_ceiling_heldout": 0.017
+    }
+  },
+  "per_heldout": {
+    "R1 single replicate, tightest fit_KD": {
+      "1": 0.65,
+      "2": 0.85,
+      "3": 0.9
+    },
+    "R2 2-replicate mean, tightest": {
+      "1": 1.0,
+      "2": 0.9,
+      "3": 0.95
+    },
+    "R3 trust reported sigma (z = dL / sigma)": {
+      "1": 0.95,
+      "2": 0.9,
+      "3": 1.0
+    },
+    "R4 consensus + both reps interior + display>=0.8": {
+      "1": 0.85,
+      "2": 0.85,
+      "3": 1.0
+    }
+  }
+}

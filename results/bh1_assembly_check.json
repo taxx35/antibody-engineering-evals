@@ -1,0 +1,82 @@
+{
+ "3BDY": {
+  "chains_protein_residues": {
+   "H": 216,
+   "L": 217,
+   "V": 95
+  },
+  "partner_chain_used_for_burial": "V",
+  "fab_chains": [
+   "H",
+   "L"
+  ],
+  "insertion_codes_present": [
+   "H100A",
+   "H52A",
+   "H82A",
+   "H82B",
+   "H82C",
+   "L27A",
+   "L27B",
+   "L27C",
+   "L27D"
+  ],
+  "remark350_biomolecule2_operators_for_V": [
+   1,
+   2
+  ],
+  "fab_atoms_within_4A_of_symmetry_VEGF_protomer_op2": 3,
+  "min_distance_fab_to_symmetry_VEGF_protomer_op2_A": 3.48,
+  "dsasa_asu_vs_assembly_pearson": 0.9576,
+  "dsasa_max_abs_change_A2": 54.97,
+  "n_fab_residues_with_change_over_1A2": 3,
+  "asu_only_dsasa_vs_05_script_max_abs_diff_A2_at_34_positions": 0.0,
+  "at_34_mutation_positions": {
+   "max_abs_change_A2": 54.97,
+   "n_positions_changed_over_1A2": 3,
+   "pearson": 0.9327
+  },
+  "mutation_positions": 34,
+  "wt_identity_matches": 34,
+  "positions_with_insertion_code": [
+   "H:Y100aA",
+   "L:D27aA",
+   "L:I27bA",
+   "L:P27cA",
+   "L:R27dA"
+  ]
+ },
+ "3BE1": {
+  "chains_protein_residues": {
+   "A": 583,
+   "H": 213,
+   "L": 216
+  },
+  "partner_chain_used_for_burial": "A",
+  "fab_chains": [
+   "H",
+   "L"
+  ],
+  "insertion_codes_present": [
+   "H100A",
+   "H52A",
+   "H82A",
+   "H82B",
+   "H82C",
+   "L27A",
+   "L27B",
+   "L27C",
+   "L27D"
+  ],
+  "remark350_note": "author-determined unit A+H+L (identity operator): the asymmetric unit already holds the full Fab-HER2 complex",
+  "mutation_positions": 34,
+  "wt_identity_matches": 34,
+  "positions_with_insertion_code": [
+   "H:Y100aA",
+   "L:D27aA",
+   "L:I27bA",
+   "L:P27cA",
+   "L:R27dA"
+  ]
+ }
+}

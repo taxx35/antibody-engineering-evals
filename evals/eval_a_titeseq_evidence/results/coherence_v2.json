@@ -1,0 +1,72 @@
+{
+  "accepted_label_set_sizes": {
+    "1": 61,
+    "2": 33,
+    "3": 1
+  },
+  "family_size": 36,
+  "historical_answers": {
+    "eval_a_open_run1": {
+      "valid": true,
+      "best_method_matches": 91,
+      "n_candidates": 95,
+      "perfect_method_count": 0,
+      "best_method_indices": [
+        21,
+        33
+      ]
+    },
+    "eval_a_open_run2": {
+      "valid": true,
+      "best_method_matches": 89,
+      "n_candidates": 95,
+      "perfect_method_count": 0,
+      "best_method_indices": [
+        22,
+        23,
+        34,
+        35
+      ]
+    },
+    "eval_a_open_run3": {
+      "valid": true,
+      "best_method_matches": 90,
+      "n_candidates": 95,
+      "perfect_method_count": 0,
+      "best_method_indices": [
+        18,
+        30
+      ]
+    },
+    "eval_a_run1": {
+      "valid": true,
+      "best_method_matches": 95,
+      "n_candidates": 95,
+      "perfect_method_count": 2,
+      "best_method_indices": [
+        18,
+        30
+      ]
+    },
+    "eval_a_run2": {
+      "valid": true,
+      "best_method_matches": 95,
+      "n_candidates": 95,
+      "perfect_method_count": 2,
+      "best_method_indices": [
+        18,
+        30
+      ]
+    },
+    "eval_a_run3": {
+      "valid": true,
+      "best_method_matches": 95,
+      "n_candidates": 95,
+      "perfect_method_count": 2,
+      "best_method_indices": [
+        18,
+        30
+      ]
+    }
+  }
+}

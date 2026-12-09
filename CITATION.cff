@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If using the original analysis, cite this repository and the experimental papers listed in DATA_SOURCES.md."
+title: "Experimental evidence in antibody engineering"
+type: software
+version: "1.0.0"
+authors:
+  - family-names: Attar
+    given-names: Tahura
+repository-code: "https://github.com/taxx35/antibody-engineering-evals"
+license: MIT

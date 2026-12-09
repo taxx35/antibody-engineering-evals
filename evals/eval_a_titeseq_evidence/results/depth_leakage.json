@@ -1,0 +1,67 @@
+{
+ "note": "Synonymous-codon discordance diagnostics for the Eval A answer key (replicate/member level; same-protein codons should agree).",
+ "dropout_by_depth": [
+  {
+   "bin": "(0.0, 3000.0]",
+   "n": 24,
+   "dropouts": 20
+  },
+  {
+   "bin": "(3000.0, 5000.0]",
+   "n": 4,
+   "dropouts": 2
+  },
+  {
+   "bin": "(8000.0, 12000.0]",
+   "n": 1,
+   "dropouts": 0
+  },
+  {
+   "bin": "(12000.0, 20000.0]",
+   "n": 41,
+   "dropouts": 0
+  },
+  {
+   "bin": "(20000.0, 1000000000000.0]",
+   "n": 99,
+   "dropouts": 0
+  }
+ ],
+ "dropout_lt10000": {
+  "events": 22,
+  "n": 29
+ },
+ "dropout_ge10000": {
+  "events": 0,
+  "n": 140
+ },
+ "dropout_fisher_p": 7.0978918601537735e-22,
+ "leak_near_ge10000": {
+  "events": 0,
+  "n": 30
+ },
+ "leak_other_ge10000": {
+  "events": 0,
+  "n": 208
+ },
+ "leak_fisher_p": 1.0,
+ "definitions": {
+  "retained": "dL <= log10(5)",
+  "ceiling": "fit_KD at 1e-5 M",
+  "deep": "sorted reads >= 20000 (siblings for the dropout test), >= 5000 (siblings for the leakage test)",
+  "near": "member differs from the most abundant WT clone by exactly one nucleotide"
+ },
+ "h1_6_control_non_F": {
+  "near_below_ceiling": 3,
+  "near_n": 21,
+  "other_below_ceiling": 0,
+  "other_n": 153,
+  "fisher_p": 0.0015412713054683842,
+  "near_reaching_retention": 0
+ },
+ "near_wt_depth_ratio_1nt_over_2nt_library_median": {
+  "rep1": 2.02,
+  "rep2": 1.61,
+  "rep3": 1.69
+ }
+}

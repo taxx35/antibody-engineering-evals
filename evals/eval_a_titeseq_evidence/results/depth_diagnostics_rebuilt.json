@@ -1,0 +1,38 @@
+{
+  "dropout_lt10000": {
+    "events": 22,
+    "n": 29
+  },
+  "dropout_ge10000": {
+    "events": 0,
+    "n": 140
+  },
+  "dropout_fisher_p_descriptive": 7.0978918601537735e-22,
+  "leak_near_ge10000": {
+    "events": 0,
+    "n": 30
+  },
+  "leak_other_ge10000": {
+    "events": 0,
+    "n": 208
+  },
+  "leak_fisher_p_descriptive": 1.0,
+  "h1_6_control": {
+    "near": {
+      "events": 3,
+      "n": 21
+    },
+    "other": {
+      "events": 0,
+      "n": 153
+    },
+    "p_descriptive": 0.0015412713054683842,
+    "near_retention": 0
+  },
+  "near_wt_depth_ratio": {
+    "1": 2.02,
+    "2": 1.61,
+    "3": 1.69
+  },
+  "caution": "Rows are correlated by protein, library member and replicate. Fisher's exact p-values are descriptive, not calibrated independent-observation inference."
+}

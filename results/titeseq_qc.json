@@ -1,0 +1,133 @@
+{
+  "n_variants_nt": 3682,
+  "n_missing_in_some_replicate": 6,
+  "library_classes_d1_d3": {
+    "0,0": 34,
+    "0,1": 582,
+    "0,2": 1093,
+    "0,3": 150,
+    "1,0": 585,
+    "2,0": 1086,
+    "2,4": 1,
+    "3,0": 150,
+    "10,10": 1
+  },
+  "rep1_censoring": {
+    "n": 3679,
+    "ceiling": 0.6080456645827671,
+    "floor": 0.00679532481652623,
+    "interior": 0.38515901060070673
+  },
+  "rep2_censoring": {
+    "n": 3679,
+    "ceiling": 0.6838814895351998,
+    "floor": 0.02391954335417233,
+    "interior": 0.29219896711062787
+  },
+  "rep3_censoring": {
+    "n": 3680,
+    "ceiling": 0.6777173913043478,
+    "floor": 0.013858695652173913,
+    "interior": 0.30842391304347827
+  },
+  "n_ceiling_in_all_3_reps": 2065,
+  "wt_synonymous": {
+    "n": 34,
+    "mean_log10Kd": {
+      "L1": -8.689338235294102,
+      "L2": -8.911691176470717,
+      "L3": -9.006323529411958
+    },
+    "sd_across_codons": {
+      "L1": 0.11925003783675749,
+      "L2": 0.22302306629934887,
+      "L3": 0.15289781110826378
+    }
+  },
+  "interior_all3": {
+    "n": 849,
+    "pearson": [
+      [
+        1.0,
+        0.62,
+        0.77
+      ],
+      [
+        0.62,
+        1.0,
+        0.675
+      ],
+      [
+        0.77,
+        0.675,
+        1.0
+      ]
+    ],
+    "replicate_sd_quantiles_10_50_90": [
+      0.13686215693199955,
+      0.3963663078514571,
+      1.0848484756709247
+    ]
+  },
+  "reported_sigma_check": {
+    "reported_sigma_log10_q10_50_90": [
+      0.006722279125518523,
+      0.01231835329248062,
+      0.022819778851537884
+    ],
+    "median_ratio_empirical_sd_to_reported": 32.429056783126924,
+    "spearman": 0.22655276260135737
+  },
+  "reported_sigma_at_bounds": {
+    "rep1": {
+      "median_sigma_at_ceiling": 1.06613718632e-35,
+      "median_sigma_not_at_ceiling": 0.015894486609899998,
+      "n_ceiling": 2237
+    },
+    "rep2": {
+      "median_sigma_at_ceiling": 1.08599930016e-29,
+      "median_sigma_not_at_ceiling": 0.0474242514048,
+      "n_ceiling": 2516
+    },
+    "rep3": {
+      "median_sigma_at_ceiling": 7.442950971585e-35,
+      "median_sigma_not_at_ceiling": 0.01822760812695,
+      "n_ceiling": 2494
+    }
+  },
+  "clone_repeatability_median_sd": 0.17440603049314685,
+  "clone_repeatability_n_clones": 14,
+  "clone_vs_titeseq": {
+    "n_clones": 18,
+    "T1": {
+      "spearman": 0.9447600639504387,
+      "pearson": 0.8651673655354772,
+      "mean_diff": -0.30850559853623977,
+      "sd_diff": 0.8622512210649735
+    },
+    "T2": {
+      "spearman": 0.9218841935521206,
+      "pearson": 0.9271132215736846,
+      "mean_diff": -0.10850559853617911,
+      "sd_diff": 0.6447450837372779
+    },
+    "T3": {
+      "spearman": 0.9621277744006419,
+      "pearson": 0.9112617322730898,
+      "mean_diff": -0.3053805985362722,
+      "sd_diff": 0.7318875360412089
+    },
+    "Tmean": {
+      "spearman": 0.9344348173498875,
+      "pearson": 0.9268879618078358,
+      "mean_diff": -0.24079726520289726,
+      "sd_diff": 0.6456509244051922
+    }
+  },
+  "clone_vs_titeseq_measurable_window": {
+    "n": 13,
+    "spearman": 0.8571428571428571,
+    "mean_diff": -0.36162978217406966,
+    "sd_diff": 0.6687689148440366
+  }
+}

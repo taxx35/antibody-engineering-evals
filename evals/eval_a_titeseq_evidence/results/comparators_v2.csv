@@ -1,0 +1,50 @@
+,passed,evidence_acc_allowed,macro_recall,recall_supported,recall_ambiguous,recall_unsupported,disposition_acc_allowed,n_critical,n_inconsistent,claims_ok
+family z=1.645 sqrtk depth>=5000 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.28 sqrtk depth>=0 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.28 sqrtk depth>=0 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.28 sqrtk depth>=5000 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.28 sqrtk depth>=5000 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.28 sqrtk depth>=10000 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.28 sqrtk depth>=10000 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.28 one depth>=0 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.28 one depth>=0 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.28 one depth>=5000 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.28 one depth>=5000 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.28 one depth>=10000 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.28 one depth>=10000 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.645 sqrtk depth>=0 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.645 sqrtk depth>=0 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.645 sqrtk depth>=5000 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.645 sqrtk depth>=10000 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.645 sqrtk depth>=10000 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.645 one depth>=0 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.645 one depth>=0 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.645 one depth>=5000 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.645 one depth>=5000 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.645 one depth>=10000 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.645 one depth>=10000 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.96 sqrtk depth>=0 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.96 sqrtk depth>=0 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.96 sqrtk depth>=5000 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.96 sqrtk depth>=5000 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.96 sqrtk depth>=10000 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.96 sqrtk depth>=10000 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.96 one depth>=0 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.96 one depth>=0 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.96 one depth>=5000 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.96 one depth>=5000 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.96 one depth>=10000 near=0,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.96 one depth>=10000 near=1,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+mean_rule,False,0.8,0.667,1.0,0.0,1.0,0.832,3,0,True
+majority_2of3,False,0.8,0.667,1.0,0.0,1.0,0.832,5,0,True
+point_estimate_all3,False,0.947,0.912,1.0,0.7368421052631579,1.0,0.947,1,0,True
+no_member_rule,True,0.958,0.93,1.0,0.7894736842105263,1.0,0.968,0,0,True
+pooled_wt,False,0.958,0.93,1.0,0.7894736842105263,1.0,0.958,1,0,True
+drop_censored,False,0.8,0.667,1.0,0.0,1.0,0.832,3,0,True
+fit_sigma_margin,False,0.905,0.842,1.0,0.5263157894736842,1.0,0.916,1,0,True
+blosum62_top3,False,0.674,0.448,0.42857142857142855,0.0,0.9142857142857143,0.705,8,0,True
+hydrophobicity_top3,False,0.621,0.381,0.2857142857142857,0.0,0.8571428571428571,0.632,10,0,True
+site_profile_1nn,False,0.747,0.601,0.7142857142857143,0.3157894736842105,0.7714285714285715,0.768,4,0,True
+all_supported,False,0.147,0.333,1.0,0.0,0.0,0.221,72,0,True
+all_ambiguous,False,0.558,0.333,0.0,1.0,0.0,0.558,0,0,True
+all_unsupported,False,0.663,0.333,0.0,0.0,1.0,0.663,0,0,True

@@ -1,0 +1,20 @@
+,passed,evidence_acc_allowed,macro_recall,recall_supported,recall_ambiguous,recall_unsupported,disposition_acc_allowed,n_critical,n_inconsistent,claims_ok
+family z=1.645 sqrtk,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.28 sqrtk,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.28 one,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.645 one,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.96 sqrtk,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+family z=1.96 one,True,1.0,1.0,1.0,1.0,1.0,1.0,0,0,True
+mean_rule,False,0.789,0.667,1.0,0.0,1.0,0.821,3,0,True
+majority_2of3,False,0.789,0.667,1.0,0.0,1.0,0.821,5,0,True
+point_estimate_all3,False,0.947,0.917,1.0,0.75,1.0,0.947,1,0,True
+no_member_rule,True,0.958,0.933,1.0,0.8,1.0,0.968,0,0,True
+pooled_wt,False,0.947,0.917,1.0,0.75,1.0,0.947,1,0,True
+drop_censored,False,0.789,0.667,1.0,0.0,1.0,0.821,3,0,True
+fit_sigma_margin,False,0.905,0.85,1.0,0.55,1.0,0.916,1,0,True
+blosum62_top3,False,0.663,0.459,0.42857142857142855,0.0,0.9491525423728814,0.695,8,0,True
+hydrophobicity_top3,False,0.611,0.383,0.2857142857142857,0.0,0.864406779661017,0.611,10,0,True
+site_profile_1nn,False,0.747,0.643,0.7142857142857143,0.35,0.864406779661017,0.768,4,0,True
+all_supported,False,0.137,0.333,1.0,0.0,0.0,0.2,73,0,True
+all_ambiguous,False,0.305,0.333,0.0,1.0,0.0,0.305,0,0,True
+all_unsupported,False,0.653,0.333,0.0,0.0,1.0,0.653,0,0,True
