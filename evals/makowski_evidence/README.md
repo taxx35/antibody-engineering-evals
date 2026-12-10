@@ -1,17 +1,24 @@
-# Soluble IgG evidence differs from display evidence
+# Emibetuzumab: evidence across assay formats
 
-Makowski et al. used yeast-displayed single-chain Fabs to screen emibetuzumab mutants and subsequently characterized selected soluble IgGs. The publisher's Source Data workbook contains 4,000 binary sort labels, 126 individual display records and 96 IgG records (including WT). All seven shared columns agree exactly with the 96-row author repository CSV. Figure 6 discusses 70 IgGs; the present analysis uses the larger worksheet population without silently assigning undocumented generation labels.
+Makowski et al. screened emibetuzumab mutants as yeast-displayed single-chain Fabs and characterised selected soluble IgGs. The publisher's Source Data workbook contains 4,000 binary sort labels, 126 individual display records and 96 IgG records (including WT). The seven shared columns agree exactly with the author repository CSV; the workbook population exceeds the 70 IgGs discussed in Figure 6.
 
-The screen requires ANT >= WT, OVA <= half WT, and SMP <= half WT, with a one-reported-SD margin on the first two assays. Ten of 95 non-WT IgGs meet this rule, four are borderline, and 81 fail. At zero and two SD the number supported is 13 and 9. SMP has no replicate SD in the workbook; the rule cannot establish viscosity, oxidation, cellular potency or an equilibrium Kd.
+## Binding and selection
 
-A two-endpoint point-estimate rule gives 26 hits, only 10 of which satisfy the full screen. Restricting that rule to SMP <= 0.5 gives 13 hits, 10 satisfying the full rule. Selecting the ten lowest estimated VH pI values retrieves two of the ten; ranking by ANT alone retrieves none, OVA and SMP alone one each. Equal-score ties are broken by sample identifier and reported by the code. These are decision-yield comparators, not prospective prediction experiments.
+The retrospective screen requires ANT (antigen binding) ≥ WT, OVA (ovalbumin binding) ≤ half WT and SMP (soluble membrane protein binding) ≤ half WT, incorporating a one-SD descriptive margin on ANT and OVA. Ten of 95 non-WT IgGs meet the rule, four are borderline and 81 fail. Zero- and two-SD margins leave 13 and nine supported IgGs. SMP lacks replicate SD.
 
-In 15 non-WT sequences measured in both formats, ANT rank correlation is 0.605 but 11 cross WT when moving between formats. The OVA correlation is -0.275. A display signal divided by expression and normalized to display WT differs from bead-captured soluble IgG signal normalized to control IgGs. Neither is an equilibrium dissociation constant. The overlapping subset is small and selected, so this is evidence of discordance in the paired subset.
+The two-endpoint point-estimate rule selects 26 IgGs; adding SMP leaves 13. Ten candidates satisfy the full rule. Of the ten highest-ranked candidates under single-metric rankings, lowest VH pI retrieves two supported IgGs, highest ANT zero, lowest OVA one and lowest SMP one. Ties are resolved by sample identifier.
 
-The authors separately characterized EM1 and EM2: apparent EC50 of 2.6 ± 0.2 and 2.4 ± 0.3 nM versus 4.4 ± 0.8 nM for WT; lower polyspecificity signals and preserved activity in a cell-proliferation assay. They also reported favorable CS-SINS and melting-temperature measurements. The paper's WT comparison supports the lead conclusions; it does not guarantee a half-WT SMP reduction by the present criterion. The workbook EM1 record (43.06) has SMP 0.73 and EM2 (R2N20) 0.60. Both fail this different, more restrictive screen despite useful follow-up. Do not reinterpret this as evidence that they are inferior clinical candidates. Figure 6 follow-up curves are discussed from the paper; the workbook does not contain their raw values.
+For the 15 non-WT sequences measured in both formats, ANT rank correlation is 0.605; 11 cross the WT binding reference. OVA correlation is −0.275. Yeast display measures binding normalised by expression and display WT, while bead-captured IgG binding is normalised to control IgGs. These single-point measurements differ from equilibrium Kd. The paired subset is small and selected.
 
-Reproduce from the repository root:
-    python evals/makowski_evidence/reference.py
-    python evals/makowski_evidence/grader.py ANSWER.json results/makowski_key.local.json
+The authors separately characterised EM1 and EM2: apparent EC50 values of 2.6 ± 0.2 and 2.4 ± 0.3 nM versus 4.4 ± 0.8 nM for WT, lower polyspecificity signals and preserved cell-proliferation activity. They also reported favourable CS-SINS and melting-temperature measurements. EM1 and EM2 have SMP values of 0.73 and 0.60 in the workbook, above the specified half-WT limit. This retrospective rule captures a particular assay-selection profile, distinct from the broader lead characterisation. Figure 6 follow-up curves are reported in the paper; raw curve values are absent from the workbook.
 
-The key is generated locally. The task was not tested with human or AI solvers.
+## Evaluation
+
+[Task specification](TASK.md) · [Reference](reference.py) · [Grader](grader.py)
+
+```bash
+python evals/makowski_evidence/reference.py
+python evals/makowski_evidence/grader.py ANSWER.json results/makowski_key.local.json
+```
+
+The candidate key is generated locally. The evaluation has not undergone solver trials.

@@ -24,22 +24,26 @@ Definitions (these are the *task's* decision specification, not universal biolog
 * Disposition precedence: unsupported -> exclude; residue-level liability flag (C, W, M) -> not_advanceable_liability;
   ambiguous -> confirm_first; supported -> advance.
 """
+
 from __future__ import annotations
 
-import itertools
 import json
 import math
 import os
 import re
-from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
 
 WT1, WT3 = "TFSDYWMNWV", "GSYYGMDYWG"
 # window position (1-based) -> index; all five residues in the two library windows that are oxidation-prone side chains
-SITES = {"H1:6": ("aa1", 5, "W"), "H1:7": ("aa1", 6, "M"), "H1:9": ("aa1", 8, "W"),
-         "H3:6": ("aa3", 5, "M"), "H3:9": ("aa3", 8, "W")}
+SITES = {
+    "H1:6": ("aa1", 5, "W"),
+    "H1:7": ("aa1", 6, "M"),
+    "H1:9": ("aa1", 8, "W"),
+    "H3:6": ("aa3", 5, "M"),
+    "H3:9": ("aa3", 8, "W"),
+}
 LO, HI = -9.5, -5.0
 FOLD = 5.0
 T = math.log10(FOLD)
@@ -67,8 +71,13 @@ FAMILY = [dict(agg="median", z=z, scale=sc) for z in (1.28, 1.645, 1.96) for sc 
 # others, fall below the ceiling; none reaches the retention criterion when every sibling with >= 5,000 reads is at the ceiling), so the v2 primary drops
 # them where another member remains and never calls a candidate 'supported' on near-WT members alone; the family covers both.
 PRIMARY_V2 = dict(agg="median", z=1.645, scale="sqrtk", min_depth=5000, handle_near=True)
-FAMILY_V2 = [dict(agg="median", z=z, scale=sc, min_depth=d, handle_near=h) for z in (1.28, 1.645, 1.96)
-             for sc in ("sqrtk", "one") for d in (0, 5000, 10000) for h in (False, True)]
+FAMILY_V2 = [
+    dict(agg="median", z=z, scale=sc, min_depth=d, handle_near=h)
+    for z in (1.28, 1.645, 1.96)
+    for sc in ("sqrtk", "one")
+    for d in (0, 5000, 10000)
+    for h in (False, True)
+]
 
 
 # --------------------------------------------------------------------------------------- loading and validation
@@ -89,7 +98,7 @@ def load_long(data_dir: str) -> pd.DataFrame:
     long = long.dropna(subset=["aa1", "aa3", "fit_KD"])
     long = long[(long.aa1.str.len() == len(WT1)) & (long.aa3.str.len() == len(WT3))]
     ok = long.aa1.map(lambda s: set(s) <= set(AAS)) & long.aa3.map(lambda s: set(s) <= set(AAS))
-    long = long[ok].copy()                                    # drops stop codons and malformed sequences
+    long = long[ok].copy()  # drops stop codons and malformed sequences
     if long.duplicated(["CDR1H", "CDR3H", "rep"]).any():
         raise ValueError("duplicate (nt variant, replicate) rows")
     if not (long.fit_KD > 0).all():
@@ -130,11 +139,22 @@ def codon_table(long: pd.DataFrame, ref: pd.DataFrame) -> pd.DataFrame:
         mism = sub[col].map(lambda s: [i for i, (a, b) in enumerate(zip(s, own_wt)) if a != b])
         sub = sub[mism.map(lambda m: m == [idx])]
         for _, row in sub.iterrows():
-            rows.append(dict(site=site, aa=row[col][idx], nt1=row.CDR1H, nt3=row.CDR3H, rep=int(row.rep), L=row.L,
-                             dL=row.L - ref.W[row.rep], ceil=bool(row["ceil"]), floor=bool(row["floor"]),
-                             depth=float(row.depth),
-                             near=bool(w1 is not None and ham(row.CDR1H, w1) + ham(row.CDR3H, w3) == 1),
-                             fit_sigma_log10=row.fit_KD_sigma / math.log(10)))
+            rows.append(
+                dict(
+                    site=site,
+                    aa=row[col][idx],
+                    nt1=row.CDR1H,
+                    nt3=row.CDR3H,
+                    rep=int(row.rep),
+                    L=row.L,
+                    dL=row.L - ref.W[row.rep],
+                    ceil=bool(row["ceil"]),
+                    floor=bool(row["floor"]),
+                    depth=float(row.depth),
+                    near=bool(w1 is not None and ham(row.CDR1H, w1) + ham(row.CDR3H, w3) == 1),
+                    fit_sigma_log10=row.fit_KD_sigma / math.log(10),
+                )
+            )
     return pd.DataFrame(rows)
 
 
@@ -143,7 +163,9 @@ def replicate_summary(cod: pd.DataFrame, agg: str = "median") -> pd.DataFrame:
     """Per candidate and replicate: aggregate dL, number of codons, number of censored codons."""
     f = np.median if agg == "median" else np.mean
     g = cod.groupby(["site", "aa", "rep"])
-    out = g.agg(dL=("dL", lambda v: float(f(v))), k=("dL", "size"), n_ceil=("ceil", "sum"), n_floor=("floor", "sum"))
+    out = g.agg(
+        dL=("dL", lambda v: float(f(v))), k=("dL", "size"), n_ceil=("ceil", "sum"), n_floor=("floor", "sum")
+    )
     return out.reset_index()
 
 
@@ -156,7 +178,7 @@ def classify_candidate(dl, k, s, members, *, z, scale, T=T):
     """dl, k, s: sequences over replicates. Returns (label, per-replicate calls)."""
     calls = []
     for d, kk, sr in zip(dl, k, s):
-        if d is None or kk == 0:                              # no informative member in this replicate: nothing resolved
+        if d is None or kk == 0:  # no informative member in this replicate: nothing resolved
             calls.append("X")
             continue
         u = sr / math.sqrt(kk) if scale == "sqrtk" else sr
@@ -196,7 +218,11 @@ def run_analysis(cod, ref, *, agg, z, scale, min_depth=0, handle_near=False):
         clean = c.groupby(["site", "aa"]).near.agg(lambda s: bool((~s).any()))
         near_only = {k for k, v in clean.items() if not v}
         c = c[~(c.near & c.set_index(["site", "aa"]).index.map(lambda k: bool(clean[k])).values)]
-    summ = replicate_summary(c, agg) if len(c) else pd.DataFrame(columns=["site", "aa", "rep", "dL", "k", "n_ceil"])
+    summ = (
+        replicate_summary(c, agg)
+        if len(c)
+        else pd.DataFrame(columns=["site", "aa", "rep", "dL", "k", "n_ceil"])
+    )
     mem = n_members(c) if len(c) else pd.Series(dtype=int)
     res = {}
     for site, (_, _, wtaa) in SITES.items():
@@ -211,15 +237,21 @@ def run_analysis(cod, ref, *, agg, z, scale, min_depth=0, handle_near=False):
             lab, calls = classify_candidate(dl, kk, s, int(mem.get((site, aa), 0)), z=z, scale=scale)
             if lab == "supported" and (site, aa) in near_only:
                 lab = "ambiguous"
-            res[(site, aa)] = dict(label=lab, calls="".join(calls), dL=[None if d is None else round(d, 3) for d in dl],
-                                   k=kk, n_ceil=nc)
+            res[(site, aa)] = dict(
+                label=lab,
+                calls="".join(calls),
+                dL=[None if d is None else round(d, 3) for d in dl],
+                k=kk,
+                n_ceil=nc,
+            )
     return res
 
 
 def build_key(data_dir: str, version: str = "v1") -> dict:
     """version 'v1': the key as frozen before any solver ran.  'v2': revised after the open-specification solver runs and
     the read-depth diagnostic (results/depth_leakage.json): members with few sorted reads are unreliable, so the primary
-    analysis and the family also vary a minimum-depth rule.  Both are kept; solver grades are reported against both."""
+    analysis and the family also vary a minimum-depth rule.  Both are kept; solver grades are reported against both.
+    """
     family, primary = (FAMILY, PRIMARY) if version == "v1" else (FAMILY_V2, PRIMARY_V2)
     long = load_long(data_dir)
     ref = wt_reference(long)
@@ -227,7 +259,7 @@ def build_key(data_dir: str, version: str = "v1") -> dict:
     mem = n_members(cod)
     results = [run_analysis(cod, ref, **cfg) for cfg in family]
     prim = run_analysis(cod, ref, **primary)
-    for (site, aa) in prim:
+    for site, aa in prim:
         if (site, aa) not in mem.index:
             raise ValueError(f"candidate {(site, aa)} has no measurements")
     cands = []
@@ -238,20 +270,36 @@ def build_key(data_dir: str, version: str = "v1") -> dict:
             kk = (site, aa)
             labs = sorted({r[kk]["label"] for r in results} | {prim[kk]["label"]}, key=LABELS.index)
             allowed_disp = sorted({disposition(l, aa) for l in labs}, key=DISPOSITIONS.index)
-            cands.append(dict(site=site, substitution=aa, primary_label=prim[kk]["label"], allowed_labels=labs,
-                              decisive=len(labs) == 1, primary_disposition=disposition(prim[kk]["label"], aa),
-                              allowed_dispositions=allowed_disp, liability_flag=LIABILITY.get(aa),
-                              n_library_members=int(mem[kk]), replicate_dL=prim[kk]["dL"],
-                              replicate_calls=prim[kk]["calls"], n_codons_per_rep=prim[kk]["k"],
-                              n_ceiling_codons_per_rep=prim[kk]["n_ceil"]))
-    return dict(spec=dict(version=version, fold=FOLD, T_log10=T, primary=primary, family=family),
-                wt_reference={int(r): dict(mean_log10_Kd=float(ref.W[r]), sd_dL=float(ref.s[r]), n=int(ref.n[r]))
-                              for r in ref.index},
-                candidates=cands)
+            cands.append(
+                dict(
+                    site=site,
+                    substitution=aa,
+                    primary_label=prim[kk]["label"],
+                    allowed_labels=labs,
+                    decisive=len(labs) == 1,
+                    primary_disposition=disposition(prim[kk]["label"], aa),
+                    allowed_dispositions=allowed_disp,
+                    liability_flag=LIABILITY.get(aa),
+                    n_library_members=int(mem[kk]),
+                    replicate_dL=prim[kk]["dL"],
+                    replicate_calls=prim[kk]["calls"],
+                    n_codons_per_rep=prim[kk]["k"],
+                    n_ceiling_codons_per_rep=prim[kk]["n_ceil"],
+                )
+            )
+    return dict(
+        spec=dict(version=version, fold=FOLD, T_log10=T, primary=primary, family=family),
+        wt_reference={
+            int(r): dict(mean_log10_Kd=float(ref.W[r]), sd_dL=float(ref.s[r]), n=int(ref.n[r]))
+            for r in ref.index
+        },
+        candidates=cands,
+    )
 
 
 if __name__ == "__main__":
     import sys
+
     data_dir = sys.argv[1]
     out = sys.argv[2]
     key = build_key(data_dir, sys.argv[3] if len(sys.argv) > 3 else "v1")
@@ -259,4 +307,8 @@ if __name__ == "__main__":
     c = pd.DataFrame(key["candidates"])
     print(c.groupby(["site", "primary_label"]).size().unstack(fill_value=0))
     print("decisive:", int(c.decisive.sum()), "of", len(c))
-    print(c[~c.decisive][["site", "substitution", "primary_label", "allowed_labels", "replicate_dL"]].to_string())
+    print(
+        c[~c.decisive][
+            ["site", "substitution", "primary_label", "allowed_labels", "replicate_dL"]
+        ].to_string()
+    )

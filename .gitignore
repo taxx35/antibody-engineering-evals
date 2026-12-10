@@ -26,3 +26,5 @@ evals/eval_a_titeseq_evidence/results/comparators*.json
 
 *.zip
 *.log
+
+results/*.local.json

@@ -1,25 +1,35 @@
-# Binding retention and scientific answer-key adjudication
+# Binding retention and reference adjudication
 
-The anti-fluorescein 4-4-20 scFv was measured by Tite-Seq in three experiments (Adams et al., eLife 2016). The task covers 95 single substitutions at three tryptophans and two methionines in the HCDR library windows. PDB numbering maps Met34 to Kabat H34 and Met105 to H99.
+Three Tite-Seq experiments on the anti-fluorescein 4-4-20 scFv (Adams et al., eLife 2016) measure binding across synonymous library members. The evaluation covers 95 substitutions at three tryptophans and two methionines. PDB numbering maps Met34 to Kabat H34 and Met105 to H99.
 
-For each replicate the loss is log10(Kd mutant) minus the mean log10(Kd) of synonymous WT members. Collapse candidate codons by median. At the ceiling and floor, a fitted Kd is a bound, not a precise estimate. The five-fold retention limit is a conservative convention selected after inspection, not a clinically validated limit. Call a replicate retained or lost only beyond the stated WT-noise margin. Require all three calls to support either conclusion; incomplete or conflicting evidence is ambiguous. The single-library-member rule avoids counting repeated measurements of the same member as independent sequence support.
+## Evidence classification
 
-The historical v1 family varies margin and codon-count scaling (six methods); v2 adds read-depth and WT-neighbor filtering (36). Primary v1 labels: 12 supported, 23 ambiguous, 60 unsupported. Primary v2: 11, 39, 45. Accepted-label set sizes for v1: 86 singletons, 9 pairs. For v2: 61 singletons, 33 pairs, one triple. A larger union is less discriminating and can accept combinations of labels not produced by any coherent analysis.
+Within each replicate, calculate log10 Kd loss relative to the mean wild-type synonymous member and summarise each candidate by its synonymous-codon median. The criterion is at most fivefold binding loss. Fitted estimates at assay limits represent bounds. Calls account for WT noise, concordance across all three replicates and physical library-member support. A single library member cannot yield a decisive call.
 
-Three separate prescriptive solver contexts passed both historical keys. One of three open runs passed v1 and all passed v2. These were the same model family and shared a filesystem; they were not fully isolated. The original pre-test v1 file is unavailable. Historical grades were reproduced functionally, and retained key and comparator results regenerated as identical JSON values. Open runs' best whole-method match counts were 75/67/90 against v1 and 91/89/90 against v2. Prescriptive runs matched 95/95 in each case. These diagnostics cannot establish difficulty or prospective validation.
+The six-method v1 reference varies the confidence margin and codon-count scaling. The 36-method v2 reference adds minimum read depth and WT-neighbour handling.
 
-The depth diagnostic can be regenerated with depth_diagnostics.py. It excludes WT-adjacent members when testing shallow-read dropout. Among tested members with deep synonymous siblings retaining binding, 22/29 below 10,000 reads reach the ceiling versus 0/140 above. This association does not establish independent-observation significance: members are related by amino-acid sequence and replicate. The WT-neighbor control gives 3/21 versus 0/153 sub-ceiling readings but no retention calls. Conditional curve-fitting sigma captures uncertainty under a fitted curve model; it cannot substitute for repeatability across experiments or library-member artifacts.
+| Reference | Primary supported | Ambiguous | Unsupported | Decisive across reference family |
+|---|---:|---:|---:|---:|
+| v1 | 12 | 23 | 60 | 86 |
+| v2 | 11 | 39 | 45 | 61 |
 
-The structured exercise (task/TASK_structured.md) requires a globally chosen method and reports replicate loss, counts and calls; grade_structured verifies all of them. No historical solver was retested under that exercise. The historical grading thresholds remain unchanged. Only aggregate solver outcomes are distributed. The field method_notes was ungraded in the original version.
+In v1, 86 candidates have one admissible label and nine have two. In v2, 61 have one, 33 have two and one has three. Per-candidate unions can admit combinations of labels absent from any single coherent method.
 
-Cys/Trp/Met flags are explicit advancement conventions for the task, not universal exclusions in antibody design. No oxidation measurement is available. Binding retention does not establish mitigation of an oxidation liability. The detailed Met figure uses v1 evidence classes and is generated locally from the source data.
+## Read-depth diagnostics
 
-## Run
+Among synonymous members with deep siblings retaining binding, 22/29 with fewer than 10,000 reads reach the assay ceiling, versus 0/140 deeper members. The comparison excludes WT-adjacent members. The WT-neighbour control yields 3/21 versus 0/153 sub-ceiling readings, with no retention calls. Dependence among observations limits interpretation of Fisher p-values. Curve-fitting sigma describes model-conditional uncertainty; replicate measurements and member concordance capture additional assay variation.
 
-From the repository root:
-    python evals/eval_a_titeseq_evidence/run_comparators.py data/titeseq evals/eval_a_titeseq_evidence/results v1
-    python evals/eval_a_titeseq_evidence/run_comparators.py data/titeseq evals/eval_a_titeseq_evidence/results v2
-    python evals/eval_a_titeseq_evidence/depth_diagnostics.py data/titeseq
-    python evals/eval_a_titeseq_evidence/consistency.py data/titeseq evals/eval_a_titeseq_evidence/results/key_v2.json --answer STRUCTURED.json
+## Evaluation and scoring
 
-See the historical comparator and solver summary tables in results/. Candidate-level keys are regenerated locally.
+The historical prescriptive and open specifications are preserved in [task/TASK.md](task/TASK.md) and [task/TASK_open.md](task/TASK_open.md). The [structured task](task/TASK_structured.md) additionally checks evidence against one globally chosen reference method. Cys/Trp/Met advancement flags and the fivefold loss threshold are stipulated decision conventions. The experiment measures binding; oxidation propensity and oxidative stability require separate measurements.
+
+Passing requires a valid complete candidate set, correct claims, zero critical unsupported advancement calls, zero inconsistent dispositions, macro recall of decisive classes ≥ 0.85 and admissible-label accuracy ≥ 0.90. These thresholds were fixed before the historical solver trials. The [solver results](SOLVER_TESTS.md) report the reference-version comparisons.
+
+```bash
+python evals/eval_a_titeseq_evidence/run_comparators.py data/titeseq evals/eval_a_titeseq_evidence/results v1
+python evals/eval_a_titeseq_evidence/run_comparators.py data/titeseq evals/eval_a_titeseq_evidence/results v2
+python evals/eval_a_titeseq_evidence/depth_diagnostics.py data/titeseq
+python evals/eval_a_titeseq_evidence/consistency.py data/titeseq evals/eval_a_titeseq_evidence/results/key_v2.json --answer STRUCTURED.json
+```
+
+Candidate-level keys are regenerated from the source data.

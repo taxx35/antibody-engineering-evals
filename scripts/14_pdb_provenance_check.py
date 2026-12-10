@@ -10,7 +10,6 @@ Writes results/pdb_provenance_check.json.  The 1N8Z coordinates are not used by 
 import hashlib
 import json
 import os
-import urllib.request
 
 from common import DATA, RES
 

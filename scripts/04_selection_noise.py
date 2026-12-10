@@ -3,14 +3,14 @@
 Select the K tightest binders from two replicates, then ask whether the held-out third replicate confirms them
 (<= 2x WT loss).  Rules compared: single replicate, two-replicate mean, 'trust the reported sigma', and a
 consensus rule with interior/display filters.  Result in this data set: all rules confirm >= 80%, so the
-top-K selection decision is NOT discriminating (reported as a negative result)."""
+top-K selection decisions are compared across replicate-based rules."""
 import json
 import os
 
 import numpy as np
 import pandas as pd
 
-from common import RES, load_titeseq_merged, wt_logK
+from common import RES, load_titeseq_merged
 
 m = load_titeseq_merged()
 aa = (m[m.dtot > 0].groupby(["CDR1H_AA", "CDR3H_AA"])

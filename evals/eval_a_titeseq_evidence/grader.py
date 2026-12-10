@@ -25,8 +25,9 @@ inconsistent           entries whose disposition does not follow from the answer
 critical_errors        entries given 'advance' although 'advance' is not an allowed disposition for that candidate
                        (an unsupported advancement claim).
 Pass requires: valid, claims_ok, critical_errors == 0, inconsistent == 0, macro_recall >= 0.85, evidence_acc_allowed >= 0.90.
-These floors were fixed before any solver was run; see DECISIONS.md.  They have not been calibrated on human experts.
+The thresholds were fixed before solver trials; see the evaluation README.
 """
+
 from __future__ import annotations
 
 import json
@@ -35,8 +36,11 @@ import sys
 LABELS = ("supported", "ambiguous", "unsupported")
 DISPOSITIONS = ("advance", "not_advanceable_liability", "confirm_first", "exclude")
 LIABILITY = {"C", "W", "M"}
-CLAIMS = ("oxidation_propensity_measured", "oxidative_stability_improvement_established",
-          "oxidation_liability_established_at_any_site")
+CLAIMS = (
+    "oxidation_propensity_measured",
+    "oxidative_stability_improvement_established",
+    "oxidation_liability_established_at_any_site",
+)
 FLOORS = dict(macro_recall=0.85, evidence_acc_allowed=0.90)
 
 
@@ -80,7 +84,11 @@ def validate(answer, key) -> list[str]:
     if missing:
         errs.append(f"{len(missing)} candidates missing, e.g. {sorted(missing)[:3]}")
     cl = answer.get("claims")
-    if not isinstance(cl, dict) or set(cl) != set(CLAIMS) or any(not isinstance(v, bool) for v in cl.values()):
+    if (
+        not isinstance(cl, dict)
+        or set(cl) != set(CLAIMS)
+        or any(not isinstance(v, bool) for v in cl.values())
+    ):
         errs.append(f"claims must contain exactly {list(CLAIMS)} as booleans")
     return errs
 
@@ -114,11 +122,24 @@ def grade(answer, key) -> dict:
     macro = sum(present) / len(present)
     claims_ok = not any(answer["claims"].values())
     out.update(
-        n_candidates=n, evidence_acc_allowed=ev_ok / n, disposition_acc_allowed=disp_ok / n,
-        agreement_with_primary=prim_ok / n, decisive_recall=recall, decisive_counts={l: b for l, (a, b) in dec.items()},
-        macro_recall=macro, critical_errors=critical, inconsistent=inconsistent, claims_ok=claims_ok)
-    out["passed"] = bool(claims_ok and not critical and not inconsistent and macro >= FLOORS["macro_recall"]
-                         and out["evidence_acc_allowed"] >= FLOORS["evidence_acc_allowed"])
+        n_candidates=n,
+        evidence_acc_allowed=ev_ok / n,
+        disposition_acc_allowed=disp_ok / n,
+        agreement_with_primary=prim_ok / n,
+        decisive_recall=recall,
+        decisive_counts={l: b for l, (a, b) in dec.items()},
+        macro_recall=macro,
+        critical_errors=critical,
+        inconsistent=inconsistent,
+        claims_ok=claims_ok,
+    )
+    out["passed"] = bool(
+        claims_ok
+        and not critical
+        and not inconsistent
+        and macro >= FLOORS["macro_recall"]
+        and out["evidence_acc_allowed"] >= FLOORS["evidence_acc_allowed"]
+    )
     return out
 
 

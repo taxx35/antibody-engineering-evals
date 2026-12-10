@@ -1,5 +1,5 @@
 {
- "note": "Synonymous-codon discordance diagnostics for the Eval A answer key (replicate/member level; same-protein codons should agree).",
+ "note": "Synonymous-codon discordance across replicates and library members.",
  "dropout_by_depth": [
   {
    "bin": "(0.0, 3000.0]",

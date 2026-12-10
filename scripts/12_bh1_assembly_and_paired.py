@@ -1,12 +1,12 @@
-"""bH1 checks requested at the review: (1) biological assembly and partner chains, residue identity and insertion codes of the
-AB-Bind mutation positions in 3BDY (VEGF complex) and 3BE1 (HER2 complex); (2) whether completing the 3BDY assembly with the
-symmetry-generated VEGF protomer (REMARK 350, biomolecule 2) changes the burial values; (3) a paired bootstrap of the AUC difference
-between burial on the antigen and the residue-type prior, resampling the 34 mutations.
+"""Validate bH1 mutation mapping, biological assemblies and paired AUC differences.
 
-Burial here is a structural contact measure (loss of side-chain-plus-backbone solvent accessibility on complex formation).  It is not
-a measured or computed energetic contribution to binding; the ddG values are the energetic readout.
-Writes results/bh1_assembly_check.json and results/bh1_paired_auc.json.
-"""
+Compare the 3BDY and 3BE1 Fab complexes, including the symmetry-generated
+VEGF protomer in 3BDY. Estimate the paired AUC difference between
+antigen-specific solvent burial and the Y/W/R/F prior by bootstrapping
+the 34 matched mutations. Binding energetics are measured by ΔΔG;
+burial measures solvent-accessible surface area lost on complex formation.
+
+Writes results/bh1_assembly_check.json and results/bh1_paired_auc.json."""
 import json
 import os
 import re

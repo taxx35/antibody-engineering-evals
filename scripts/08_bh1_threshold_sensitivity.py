@@ -1,6 +1,5 @@
 """How much do the bH1 class counts and the AUCs depend on the hotspot/neutral thresholds?
 AB-Bind gives ddG to 0.1 kcal/mol with no error estimate, so thresholds are a modelling choice, not a measured quantity."""
-import json
 import os
 import itertools
 

@@ -1,126 +1,34 @@
 {
   "H1:7": {
     "wt": "M",
-    "thresholds": {
+    "threshold_counts": {
       "2x": {
-        "all3_tolerated": [
-          "L"
-        ],
-        "maj_2of3": [
-          "F",
-          "I",
-          "L"
-        ],
-        "mean_rule": [
-          "F",
-          "I",
-          "L"
-        ],
-        "ambiguous": [
-          "F",
-          "I",
-          "V"
-        ]
+        "all3_tolerated": 1,
+        "maj_2of3": 3,
+        "mean_rule": 3,
+        "ambiguous": 3
       },
       "3x": {
-        "all3_tolerated": [
-          "C",
-          "L",
-          "T"
-        ],
-        "maj_2of3": [
-          "C",
-          "F",
-          "I",
-          "L",
-          "T",
-          "V"
-        ],
-        "mean_rule": [
-          "C",
-          "F",
-          "I",
-          "L",
-          "T",
-          "V"
-        ],
-        "ambiguous": [
-          "F",
-          "I",
-          "V"
-        ]
+        "all3_tolerated": 3,
+        "maj_2of3": 6,
+        "mean_rule": 6,
+        "ambiguous": 3
       },
       "5x": {
-        "all3_tolerated": [
-          "C",
-          "F",
-          "I",
-          "L",
-          "T",
-          "V"
-        ],
-        "maj_2of3": [
-          "C",
-          "F",
-          "I",
-          "L",
-          "T",
-          "V"
-        ],
-        "mean_rule": [
-          "C",
-          "F",
-          "I",
-          "L",
-          "T",
-          "V"
-        ],
-        "ambiguous": [
-          "A",
-          "Y"
-        ]
+        "all3_tolerated": 6,
+        "maj_2of3": 6,
+        "mean_rule": 6,
+        "ambiguous": 2
       },
       "10x": {
-        "all3_tolerated": [
-          "C",
-          "F",
-          "I",
-          "L",
-          "T",
-          "V"
-        ],
-        "maj_2of3": [
-          "A",
-          "C",
-          "F",
-          "I",
-          "L",
-          "T",
-          "V",
-          "Y"
-        ],
-        "mean_rule": [
-          "C",
-          "F",
-          "I",
-          "L",
-          "T",
-          "V",
-          "Y"
-        ],
-        "ambiguous": [
-          "A",
-          "Y"
-        ]
+        "all3_tolerated": 6,
+        "maj_2of3": 8,
+        "mean_rule": 7,
+        "ambiguous": 2
       }
     },
     "baselines": {
       "BLOSUM62 top3": {
-        "picks": [
-          "L",
-          "I",
-          "V"
-        ],
         "3x_all3_tolerated": 1,
         "3x_maj_2of3": 3,
         "3x_mean_rule": 3,
@@ -129,13 +37,6 @@
         "5x_mean_rule": 3
       },
       "BLOSUM62 top5": {
-        "picks": [
-          "L",
-          "I",
-          "V",
-          "F",
-          "Q"
-        ],
         "3x_all3_tolerated": 1,
         "3x_maj_2of3": 4,
         "3x_mean_rule": 4,
@@ -144,11 +45,6 @@
         "5x_mean_rule": 4
       },
       "hydrophobicity-matched top3": {
-        "picks": [
-          "A",
-          "C",
-          "F"
-        ],
         "3x_all3_tolerated": 1,
         "3x_maj_2of3": 2,
         "3x_mean_rule": 2,
@@ -157,13 +53,6 @@
         "5x_mean_rule": 2
       },
       "hydrophobicity-matched top5": {
-        "picks": [
-          "A",
-          "C",
-          "F",
-          "L",
-          "G"
-        ],
         "3x_all3_tolerated": 2,
         "3x_maj_2of3": 3,
         "3x_mean_rule": 3,
@@ -172,102 +61,44 @@
         "5x_mean_rule": 3
       }
     },
-    "n_codons": {
-      "A": 4,
-      "C": 2,
-      "D": 2,
-      "E": 2,
-      "F": 2,
-      "G": 4,
-      "H": 2,
-      "I": 3,
-      "K": 2,
-      "L": 6,
-      "N": 2,
-      "P": 4,
-      "Q": 2,
-      "R": 6,
-      "S": 6,
-      "T": 4,
-      "V": 4,
-      "W": 1,
-      "Y": 2
+    "codon_count_histogram": {
+      "1": 1,
+      "2": 9,
+      "3": 1,
+      "4": 5,
+      "6": 3
     }
   },
   "H3:6": {
     "wt": "M",
-    "thresholds": {
+    "threshold_counts": {
       "2x": {
-        "all3_tolerated": [],
-        "maj_2of3": [
-          "W"
-        ],
-        "mean_rule": [],
-        "ambiguous": [
-          "W"
-        ]
+        "all3_tolerated": 0,
+        "maj_2of3": 1,
+        "mean_rule": 0,
+        "ambiguous": 1
       },
       "3x": {
-        "all3_tolerated": [],
-        "maj_2of3": [
-          "W"
-        ],
-        "mean_rule": [
-          "W"
-        ],
-        "ambiguous": [
-          "L",
-          "W"
-        ]
+        "all3_tolerated": 0,
+        "maj_2of3": 1,
+        "mean_rule": 1,
+        "ambiguous": 2
       },
       "5x": {
-        "all3_tolerated": [],
-        "maj_2of3": [
-          "L",
-          "W"
-        ],
-        "mean_rule": [
-          "W"
-        ],
-        "ambiguous": [
-          "K",
-          "L",
-          "R",
-          "W"
-        ]
+        "all3_tolerated": 0,
+        "maj_2of3": 2,
+        "mean_rule": 1,
+        "ambiguous": 4
       },
       "10x": {
-        "all3_tolerated": [
-          "W"
-        ],
-        "maj_2of3": [
-          "K",
-          "L",
-          "W"
-        ],
-        "mean_rule": [
-          "K",
-          "L",
-          "W"
-        ],
-        "ambiguous": [
-          "E",
-          "I",
-          "K",
-          "L",
-          "N",
-          "R",
-          "Y"
-        ]
+        "all3_tolerated": 1,
+        "maj_2of3": 3,
+        "mean_rule": 3,
+        "ambiguous": 7
       }
     },
     "baselines": {
       "BLOSUM62 top3": {
-        "picks": [
-          "L",
-          "I",
-          "V"
-        ],
         "3x_all3_tolerated": 0,
         "3x_maj_2of3": 0,
         "3x_mean_rule": 0,
@@ -276,13 +107,6 @@
         "5x_mean_rule": 0
       },
       "BLOSUM62 top5": {
-        "picks": [
-          "L",
-          "I",
-          "V",
-          "F",
-          "Q"
-        ],
         "3x_all3_tolerated": 0,
         "3x_maj_2of3": 0,
         "3x_mean_rule": 0,
@@ -291,11 +115,6 @@
         "5x_mean_rule": 0
       },
       "hydrophobicity-matched top3": {
-        "picks": [
-          "A",
-          "C",
-          "F"
-        ],
         "3x_all3_tolerated": 0,
         "3x_maj_2of3": 0,
         "3x_mean_rule": 0,
@@ -304,13 +123,6 @@
         "5x_mean_rule": 0
       },
       "hydrophobicity-matched top5": {
-        "picks": [
-          "A",
-          "C",
-          "F",
-          "L",
-          "G"
-        ],
         "3x_all3_tolerated": 0,
         "3x_maj_2of3": 0,
         "3x_mean_rule": 0,
@@ -319,35 +131,16 @@
         "5x_mean_rule": 0
       }
     },
-    "n_codons": {
-      "A": 4,
-      "C": 2,
-      "D": 2,
-      "E": 2,
-      "F": 2,
-      "G": 4,
-      "H": 2,
-      "I": 3,
-      "K": 2,
-      "L": 6,
-      "N": 2,
-      "P": 4,
-      "Q": 2,
-      "R": 6,
-      "S": 6,
-      "T": 4,
-      "V": 4,
-      "W": 1,
-      "Y": 2
+    "codon_count_histogram": {
+      "1": 1,
+      "2": 9,
+      "3": 1,
+      "4": 5,
+      "6": 3
     }
   },
-  "clone_wt_reference": [
-    {
-      "name": "pJK36",
-      "n_titr": 10,
-      "L_mean": -8.608,
-      "L_sd": 0.232,
-      "Tmean": -8.859
-    }
-  ]
+  "wt_clone_summary": {
+    "n_clones": 1,
+    "n_titrations": 10
+  }
 }

@@ -1,9 +1,8 @@
-"""Download every input from its primary host into ../data and verify SHA-256. Fails closed.
+"""Acquire the pinned inputs into data/ and verify SHA-256 hashes.
 
-No third-party data are redistributed with this package; the licences of the Tite-Seq and AB-Bind data are unverified
-(see PROVENANCE.md).  GitHub sources are pinned to commit ids, not branches.  A checksum mismatch deletes the file and
-exits non-zero: no analysis is run on unverified data.   Run:  python scripts/00_fetch_data.py
-"""
+Sources and licence conditions are documented in DATA_SOURCES.md and
+DATA_LICENSES.md. GitHub sources use immutable commit IDs. Mismatched files
+are removed before analysis."""
 import datetime
 import hashlib
 import json

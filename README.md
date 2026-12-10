@@ -1,51 +1,57 @@
 # Experimental evidence in antibody engineering
 
-How should an engineering decision change when binding measurements disagree, when an assay cannot resolve an effect, or when evidence comes from a different antigen or construct format? Three studies examine these questions using published antibody measurements.
+Computational analysis of published antibody binding measurements in three experimental systems: emibetuzumab, 4-4-20 and the dual-specific antibody bH1. The studies examine candidate selection across binding assays, uncertainty in mutational measurements and antigen-dependent binding energetics.
 
-## 1. Emibetuzumab: assay reconciliation
+| System | Question | Principal finding |
+|---|---|---|
+| Emibetuzumab | How does multi-assay selection change a shortlist? | 26/95 IgGs meet the two-assay screen; 10 meet all criteria including the SD margins. |
+| 4-4-20 (Tite-Seq) | Which substitutions retain binding across replicate experiments? | Shallow synonymous members show more assay-ceiling readings; 61/95 candidates have decisive labels across the expanded reference family. |
+| bH1 | How well does structure identify antigen-specific hotspots? | HER2 burial AUC 0.863; residue-type prior AUC 0.796. Paired difference +0.067 (95% interval −0.087 to +0.238). |
 
-The official Makowski et al. (2022) source workbook links antigen and two nonspecific-binding measurements for 95 mutant IgGs. Twenty-six records pass a point-estimate screen requiring antigen binding at least that of wild type (WT) and ovalbumin binding at most half WT. Adding a half-WT soluble membrane protein (SMP) limit leaves 13, and including one reported standard deviation (SD) for antigen and ovalbumin leaves ten. A shortlist of ten based on VH pI retrieves two of those ten. Of 15 non-WT sequences measured both as yeast-displayed scFabs and soluble IgGs, 11 change sides of the WT antigen-binding reference.
+## 1. Emibetuzumab: multi-assay selection
 
-![Evidence reconciliation](figures/aggregate/makowski_decision_yield.png)
+Makowski et al. (2022) characterised 95 mutant soluble IgGs in the source workbook. Of these, 26 have antigen binding at least that of wild type (WT) and ovalbumin binding at most half WT. Adding a half-WT soluble membrane protein criterion leaves 13; including one reported standard deviation as a descriptive margin on the antigen and ovalbumin measurements leaves ten. VH pI ranking recovers two of these ten in a ten-candidate shortlist.
 
-The exercise assesses what the measured evidence supports. The screening criteria are stipulated, the SMP measurements lack replicate SD, and passing the screen does not establish a clinical lead. The paper separately followed up EM1 and EM2 in concentration-dependent binding and other assays, demonstrating why the scope of each decision matters. See [the evaluation](evals/makowski_evidence/README.md) and [task](evals/makowski_evidence/TASK.md).
+![Emibetuzumab screen and shortlist yield](figures/aggregate/makowski_decision_yield.png)
 
-## 2. Tite-Seq: adjudicating an answer key
+*ANT: antigen binding; OVA: ovalbumin binding; SMP: soluble membrane protein binding. Panel b shows recovery of the ten screen-supported IgGs; the dashed line marks maximum possible recovery.*
 
-The 4-4-20 scFv dataset comprises three titration-library experiments. An assessment of 95 substitutions at five Met/Trp sites separates binding retention, uncertainty and the decision to advance a candidate. The original six-method key gives 86 decisive candidates. The revised 36-method key, written after three open-specification solver runs, gives 61. Read-depth diagnostics reproduce 22 ceiling calls among 29 shallow synonymous members versus none among 140 deeper ones. These observations share proteins and replicates; the nominal Fisher p-value is descriptive.
+Eleven of 15 non-WT sequences measured as both yeast-displayed scFabs and soluble IgGs change sides of the WT antigen-binding reference. The display assay normalises binding by expression and display WT, whereas the soluble assay measures bead-captured IgG relative to control IgGs. Construct format and normalisation therefore matter for comparing binding evidence. SMP lacks a replicate SD in the workbook. The thresholds define a retrospective selection exercise.
 
-All three prescriptive responses pass both historical keys. One of three open responses passes v1; all pass v2. No open response exactly matches a single method in the revised family (best agreements: 91, 89 and 90 of 95). This does not establish model difficulty or validate the revised key independently. It motivated a structured supplement that checks a single coherent method and its replicate-level evidence.
+[Analysis and assay interpretation](evals/makowski_evidence/README.md) · [Evaluation task](evals/makowski_evidence/TASK.md)
 
-![Key adjudication](figures/aggregate/titeseq_key_adjudication.png)
+## 2. Tite-Seq: uncertainty in mutational measurements
 
-See [methods and historical solver results](evals/eval_a_titeseq_evidence/README.md), [structured exercise](evals/eval_a_titeseq_evidence/task/TASK_structured.md) and [baseline comparisons](evals/eval_a_titeseq_evidence/results/comparators_v2.csv).
+Three 4-4-20 scFv titration-library experiments provide replicate binding measurements for 95 substitutions at five Met/Trp sites. Synonymous library members give an internal measure of assay variability. Among members with deep synonymous siblings that retain binding, 22/29 below 10,000 reads reach the assay ceiling, compared with 0/140 at greater depth. Members share sequences and replicates, so these counts are descriptive.
 
-## 3. bH1: antigen-specific energetic effects
+The reference combines binding loss, replicate agreement, library-member support and a fivefold retention criterion. Expanding the six-method family (v1) to 36 methods (v2), including depth and WT-neighbour handling, reduces decisive labels from 86 to 61 of 95.
 
-In 34 paired alanine substitutions, six of ten HER2 hotspots and seven of ten VEGF hotspots show no material loss of binding to the other antigen (binding free-energy loss ≤ 0.5 kcal/mol; hotspot threshold ≥ 1 kcal/mol). Two substitutions are hotspots for both. Solvent burial by the bound antigen and a simple aromatic/arginine prior both have predictive value, but the paired HER2 AUC difference is +0.067 (95% bootstrap interval -0.087 to +0.238). The sample cannot resolve their difference. Physical contact, burial and energetic importance are distinct.
+![Tite-Seq reference adjudication](figures/aggregate/titeseq_key_adjudication.png)
 
-![Energetic specificity](figures/aggregate/bh1_aggregate.png)
+*Panel a: numbers of candidates by accepted-label set size. Panel b: best agreement across all 95 candidates with any single reference method, for the six historical solver responses. The expanded v2 family was defined after the open-specification trials.*
 
-The original figures with individual measurements are generated locally; see the artifact release decisions in [DATA_LICENSES.md](DATA_LICENSES.md).
+[Evidence methods](evals/eval_a_titeseq_evidence/README.md) · [Solver results](evals/eval_a_titeseq_evidence/SOLVER_TESTS.md) · [Structured task](evals/eval_a_titeseq_evidence/task/TASK_structured.md)
+
+## 3. bH1: antigen-specific energetics
+
+Among 34 paired alanine substitutions, six of ten HER2 hotspots and seven of ten VEGF hotspots show binding loss ≤ 0.5 kcal/mol for the other antigen. Two are hotspots on both antigens (loss ≥ 1 kcal/mol). Own-antigen burial distinguishes HER2 hotspots with AUC 0.863 versus 0.796 for a Y/W/R/F residue-type prior. The paired bootstrap interval for the difference spans zero.
+
+![bH1 energetic specificity and AUC comparisons](figures/aggregate/bh1_aggregate.png)
+
+*Panel a: antigen-specific hotspots among ten hotspots per antigen. Panel b: AUCs with 95% mutation-bootstrap intervals. Trastuzumab/HER2 is evaluated on the 18 shared substitutions; all other comparisons use 34. Panel c: paired AUC difference for HER2 burial minus the residue-type prior (34 mutations).*
+
+[Aggregate results](results/bh1_specificity.json) · [Paired AUC estimates](results/bh1_paired_auc.json) · [Supplementary analyses](SUPPLEMENTARY.md)
 
 ## Reproduction
 
-Python 3.12.16; dependencies in requirements.txt. Numbering uses ANARCI 2026.2.13.2 and HMMER 3.4 in a separate environment ([setup](NUMBERING.md)). Install the dependencies, then:
+```bash
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pytest -q tests evals/eval_a_titeseq_evidence/tests
+```
 
-    python -m venv .venv
-    .venv/bin/pip install -r requirements.txt
-    .venv/bin/python -m pytest -q tests evals/eval_a_titeseq_evidence/tests
+[Full reproduction](REPRODUCTION.md) includes source acquisition and the separate [numbering environment](NUMBERING.md). [Data sources](DATA_SOURCES.md) describes the original measurements.
 
-For full reproduction, first install the separate numbering environment as described in [NUMBERING.md](NUMBERING.md), then run:
+## Licence
 
-    PYTHON=.venv/bin/python NUMBERING_PYTHON=.numbering/bin/python bash scripts/reproduce.sh
-
-The first test run needs no downloaded datasets; tests requiring source files explicitly skip. The reproduction script acquires pinned inputs, verifies hashes, executes analyses, regenerates keys/comparators and plots, and runs tests. Acquisition is not a grant of redistribution rights. [DATA_SOURCES.md](DATA_SOURCES.md) describes the original studies.
-
-See [REPRODUCTION.md](REPRODUCTION.md) for validation details and limitations.
-
-Run full reproduction in a separate local checkout. It generates detailed outputs that are not included in this repository because of data-use restrictions.
-
-## License
-
-All experimental measurements come from the cited studies. Original code is licensed under [MIT](LICENSE). External materials remain subject to the terms in [DATA_LICENSES.md](DATA_LICENSES.md).
+Original code and associated documentation are licensed under [MIT](LICENSE). External materials are subject to their respective [data licences](DATA_LICENSES.md).

@@ -55,7 +55,6 @@
   "AUC_target_by_negative_SMP": 0.83,
   "AUC_rank_sum_composite_CIRCULAR_ceiling": 0.986
  },
- "makowski_verdict": "not adopted: affinity and polyspecificity are weakly coupled (rho ANT~OVA 0.36) but the polyspecificity side is tracked by pI (rho OVA~pI 0.65) and OVA~SMP is 0.87, so one inexpensive descriptor already gives most of the clean/unclean ordering; only 4 of 33 high-binding variants are clean on both readouts; target thresholds would be data-defined; 16 variants shared with the isolated-format table is too few to test format dependence",
  "hutchinson": {
   "n_kd": 182,
   "n_tm1": 192,
@@ -76,6 +75,7 @@
   },
   "variance_share_pKD_by_light_identity": 0.529,
   "variance_share_pKD_by_heavy_identity": 0.512,
-  "verdict": "not adopted: one non-therapeutic anti-HEL parent; affinity and Tm1 are positively associated (rho +0.37), so there is no binding-versus-stability trade-off to adjudicate; the parental sequence is not a row of the matched table, so 'improved over parent' cannot be defined from these files; variants are combinations on a few heavy and light backgrounds, which makes the panel a combinatorial-effect prediction problem, the formulation set aside"
- }
+  "interpretation": "Among 181 matched variants, pKd and Tm1 are positively rank-correlated (rho 0.374); candidate-level trade-offs remain possible. The matched table lacks the parental sequence, limiting parent-relative comparisons."
+ },
+ "makowski_interpretation": "Empirical tercile screen: 4 of 33 high-ANT IgGs fall in both low-polyspecificity terciles; negative pI AUC 0.916. The separate WT-referenced evaluation uses explicit binding criteria and replicate margins."
 }

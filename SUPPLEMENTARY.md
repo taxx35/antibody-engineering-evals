@@ -1,0 +1,7 @@
+# Supplementary analyses
+
+The 4-4-20 analyses include [replicate quality and censoring](results/titeseq_qc.json), [pair additivity](results/pair_additivity.json), [selection under measurement noise](results/selection_noise.json), [Met substitution tolerance](results/met_liability.json) and [structural validation](results/structure_validation.json).
+
+For bH1, [threshold sensitivity](results/bh1_threshold_sensitivity.csv) and [assembly validation](results/bh1_assembly_check.json) complement the paired analysis. The detailed Met and bH1 classifications are generated locally as `results/met_liability.local.json` and `results/bh1_specificity.local.json`; the published JSON files contain aggregate counts and metrics.
+
+An [exploratory comparison](results/second_eval_screen.json) of Makowski and Hutchinson panels used empirical tercile thresholds and simple ranking scores. Four of 33 high-antigen-binding IgGs met both low-polyspecificity terciles; negative pI ranked that target with AUC 0.916. These retrospective tercile labels differ from the final WT-referenced emibetuzumab screen, which incorporates measured variability. In the 181 matched Hutchinson variants, pKd and Tm1 had Spearman correlation +0.374. This population-level association leaves individual affinity–stability trade-offs possible. The matched table lacks the parental sequence, limiting direct parent-relative comparisons.

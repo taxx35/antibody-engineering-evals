@@ -182,7 +182,7 @@ def fig_bh1_revised(figsize=(7.2, 5.0)):
 
 
 if __name__ == "__main__":
-    out = os.path.join(os.path.dirname(RES), "figures", "plain_matplotlib")   # unstyled versions; the delivered figures were drawn in recorded cells with the house style and panel letters
+    out = os.path.join(os.path.dirname(RES), "figures", "plain_matplotlib")
     os.makedirs(out, exist_ok=True)
     for nm, f in [("fig_titeseq_met_evidence.png", fig_titeseq_met), ("fig_bh1_revised.png", fig_bh1_revised)]:
         fig = f()

@@ -5,7 +5,6 @@
 2. Residue identity: the 10-residue library windows map uniquely and contiguously onto heavy-chain residues.
 3. Solvent accessibility: the package's Shrake-Rupley implementation (structure.py) against Biopython's ShrakeRupley
    (independent implementation and radii table) on the same atoms, at several point densities.
-FreeSASA could not be installed in the workspace (no wheel for this Python), so Biopython is the reference.
 Writes results/structure_validation.json.
 """
 import json
@@ -15,7 +14,6 @@ import sys
 import warnings
 
 import numpy as np
-import pandas as pd
 
 warnings.filterwarnings("ignore")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
