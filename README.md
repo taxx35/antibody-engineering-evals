@@ -1,5 +1,7 @@
 # Experimental evidence in antibody engineering
 
+[![Tests](https://github.com/taxx35/antibody-engineering-evals/actions/workflows/tests.yml/badge.svg)](https://github.com/taxx35/antibody-engineering-evals/actions/workflows/tests.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) ![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
+
 Computational analysis of published antibody binding measurements in three experimental systems: emibetuzumab, 4-4-20 and the dual-specific antibody bH1. The studies examine candidate selection across binding assays, uncertainty in mutational measurements and antigen-dependent binding energetics.
 
 | System | Question | Principal finding |
@@ -50,7 +52,14 @@ python -m venv .venv
 .venv/bin/python -m pytest -q tests evals/eval_a_titeseq_evidence/tests
 ```
 
+Or in a container: `docker build -t antibody-engineering-evals . && docker run --rm antibody-engineering-evals`.
+
 [Full reproduction](REPRODUCTION.md) includes source acquisition and the separate [numbering environment](NUMBERING.md). [Data sources](DATA_SOURCES.md) describes the original measurements.
+
+## Related work
+
+- [bio-evidence-envs](https://github.com/taxx35/bio-evidence-envs): the Tite-Seq evidence task from section 2 packaged as a [verifiers](https://github.com/PrimeIntellect-ai/verifiers) environment for evaluating or training language models. It uses this repository's reference analysis and grader as its answer key.
+- [antibody-developability-analysis](https://github.com/taxx35/antibody-developability-analysis): sequence descriptors and experimental antibody developability across the Jain panels.
 
 ## Licence
 
