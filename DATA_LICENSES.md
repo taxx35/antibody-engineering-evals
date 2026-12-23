@@ -10,3 +10,7 @@
 | Original analysis and documentation | [MIT](LICENSE) | Code, tests, statistics and figures |
 
 Source experimental tables, author fitting code, per-variant keys, response transcripts and detailed plots are acquired or generated locally. Review source-specific terms before redistribution. [DATA_SOURCES.md](DATA_SOURCES.md) lists the original publications, pinned sources and checksums.
+
+## Commercial reuse boundary
+
+The emibetuzumab archive is retained for research transparency and excluded from client-facing task packages and paid deliverables unless the necessary rights are established. Other source datasets also require source-specific rights clearance. The single [synthetic demonstration](examples/binding-evidence/prompt.md) contains no individually measured source data.
